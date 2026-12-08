@@ -3,7 +3,6 @@
 import AddMovie from "@/components/AddMovie";
 import ClientWrap from "@/components/ClientWrap";
 import TagPicker from "@/components/TagPicker";
-import YearPicker from "@/components/YearPicker";
 import { useUser } from "@/context/UserContext";
 import getHeader from "@/lib/client/getHearder";
 import { slugify } from "@/lib/string/slugify";

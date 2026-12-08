@@ -105,11 +105,11 @@ export default function AddPerson({ open = false, onSave, onCancel }: AddPersonP
         setTagValue("");
     }
 
-    if (verifying) {
-        return (
-            <p className="mt-8 text-center">Verifying user...    </p>
-        );
-    }
+    // if (verifying) {
+    //     return (
+    //         <p className="mt-8 text-center">Verifying user...    </p>
+    //     );
+    // }
 
     if (!user) {
         return (

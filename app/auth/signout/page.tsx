@@ -13,8 +13,7 @@ export default function SignOutButton() {
                     onClick={() => {
                         signOut(auth);
                         window.location.href = "/auth/signin"
-                    }}
-                    className="btn btn-outline w-fit hover:bg-my-hilite"                >
+                    }}>
                     Yes sign Out!
                 </button>
             </div>

@@ -46,17 +46,18 @@ import { getVideoData } from '@/lib/database/getVideoData';
 // }
 
 import ClientWrap from "@/components/ClientWrap";
-import YouTubePlayer from "@/components/YTPlayer";
-import ButtonTag from "@/components/ButtonTagVideo";
-import ShareButton from "@/components/ButtonShare";
-import Link from "next/link";
-import IconsTray from "@/components/IconsTray";
-import TagsTray from '@/components/TagsTray';
 import VideoTile from '@/components/VideoTile';
+import { useUser } from "@/hooks/useUser";
+import Link from 'next/link';
 
-export default async function VideoPage({ params }: { params: Promise<{ slug: string }> }) {
+// export default async function VideoPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function VideoPage({ params }: { params: { slug: string } }) {
     const { slug } = await params;
+    console.log("VideoPage slug:", slug);
+    // const { user, loading, rights } = useUser();
     const data = await getVideoData(slug);
+
+    // const isAdmin = user?.email;
 
     if (!data)
         return (
@@ -69,9 +70,21 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
 
     const video = { id: data.videoId, ...data };
 
+
+
     return (
         <ClientWrap >
-            <VideoTile video={video} url={`/videos/${slug}`} target="_self" link="raga" width="m-auto max-w-2xl" />
+            <div>
+                <VideoTile video={video} url={`/videos/${slug}`} target="_self" link="raga" width="m-auto max-w-2xl" />
+                {/* {isAdmin && (
+                    <Link
+                        href={`./videos/tag?v=${video.id}`}
+                        className="absolute top-2 right-2 bg-transparent bg-opacity-50 rounded-full p-1 hover:bg-opacity-75"
+                    >
+                        <span className="material-symbols-outlined text-white!">settings</span>
+                    </Link>
+                )} */}
+            </div>
         </ClientWrap>
     );
 }

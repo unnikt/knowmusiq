@@ -7,6 +7,7 @@ import Paginate from "@/components/Paginate";
 import { useRouter } from "next/navigation";
 import { toCamelCase } from "@/lib/string/camelcase";
 import { UserPlusIcon } from "@heroicons/react/20/solid";
+import AddPerson from "@/components/AddPerson";
 
 export default function PersonsPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = use(params);
@@ -14,6 +15,7 @@ export default function PersonsPage({ params }: { params: Promise<{ slug: string
 
     const [items, setItems] = useState([]);
     const router = useRouter();
+    const [shwAddPerson, setShwAddPerson] = useState(false);
 
     useEffect(() => {
         async function load() {
@@ -38,10 +40,12 @@ export default function PersonsPage({ params }: { params: Promise<{ slug: string
                     onPageChange={(p) => router.push(`/persons/type/${p}`)}
                 />
                 <UserPlusIcon className="h-6 w-6 ml-5 text-(--primary)"
-                    onClick={() => router.push("/client/AddPerson")} />
+                    // onClick={() => router.push("/client/AddPerson")} />
+                    onClick={() => setShwAddPerson(true)} />
             </div>
 
             <ItemList title={""} items={items} pageSize={10} showIndex={true} />
+            <AddPerson open={shwAddPerson} onCancel={() => setShwAddPerson(false)} />
         </ClientWrap>
     );
 }

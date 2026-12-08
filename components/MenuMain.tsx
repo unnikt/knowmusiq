@@ -72,7 +72,6 @@ export default function MainMenu({ onClose }: Props) {
                             </div>
                         </div>
                     }
-
                 </div>
             </div>
         )

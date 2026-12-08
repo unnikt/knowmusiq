@@ -2,9 +2,6 @@
 import { toCamelCase } from "../lib/string/camelcase";
 import Image from "next/image";
 import Link from "next/link";
-import ShareButton from "./ButtonShare";
-import { deSlug } from "@/lib/string/deSlugify";
-import { Tags } from "@/lib/const/Tags";
 import TagsTray from "./TagsTray";
 
 interface videoTileProps {
@@ -15,6 +12,7 @@ interface videoTileProps {
     width: string;
 }
 export default function VideoTile({ video, url, target = "_self", link = "raga", width = "" }: videoTileProps) {
+
     const thumbnail = `https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`;
 
     const links = link.split("|").map(l => l.trim());
@@ -22,7 +20,7 @@ export default function VideoTile({ video, url, target = "_self", link = "raga",
         video[l] ? ["comp", "sing", "lyri"].includes(l) ? `/persons/${video[l]}` : l == "movi" ? `/movie/${video[l]}` : `/raga/${video[l]}` : null);
 
     return (
-        <div className={`relative card ${width} p-0! `}>
+        <div className={` card ${width} p-0! relative group hover:shadow-lg hover:scale-105 transition-all duration-300 ease-in-out`}>
             <Link
                 href={url}
                 target={target}
@@ -37,23 +35,15 @@ export default function VideoTile({ video, url, target = "_self", link = "raga",
                         className="object-cover rounded-t-lg"
                     />
                 </div>
+
                 <div className="min-w-0 p-1">
                     <p className="font-semibold line-clamp-1">
                         {toCamelCase(video.title)}
                     </p>
                 </div>
             </Link>
-            <div className="pb-8">
-                <TagsTray video={video} />
-            </div>
 
-            <div className="absolute bottom-0 w-full flex justify-end align-middle gap-2 border-t border-slate-400  text-(--primary)">
-                <ShareButton
-                    url={`https://musiq-me.com/videos/${video.videoId}`}
-                    title={video.title}
-                    text={""}
-                />
-            </div>
+            <TagsTray video={video} />
         </div>
     );
 }

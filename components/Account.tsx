@@ -47,7 +47,7 @@ export default function AccountPage() {
                 <div className="flex py-4 border-t  border-t-my-secondary">
                     <Link
                         href={"/auth/signout"}
-                        className=" btn btn-accent">
+                        className=" btn">
                         Sign out
                     </Link>
                 </div>
