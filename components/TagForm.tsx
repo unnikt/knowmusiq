@@ -81,159 +81,141 @@ export default function TagForm({ vid, onLoad }: TagFormProps) {
     }
 
     return (
-        <div className="p-4 bg-(--surface) rounded-md sm:mx-0 sm:p-6 ">
-            <div className="flex flex-col sm:flex-row gap-1 w-full">
-                <div className="w-full max-w-200 aspect-video">
-                    <YouTubePlayer key={vid} videoId={vid} />
-                    {video && (
-                        <div key={video}>
-                            <h2 className="text-md font-semibold ">{video.title}</h2>
-                            {video.description && <p className="mb-6">{video.description}</p>}
-                        </div>
-                    )}
-                </div>
-
-                <div >
-                    <div className="card">
-                        {tags.map(t => (
-                            <div
-                                key={t.key}
-                                className={`flex items-center p-2 gap-2 rounded cursor-pointer bg-(--surface)
+        <div className="card bg-(--surface) rounded-md  ">
+            {tags.map(t => (
+                <div
+                    key={t.key}
+                    className={`flex items-center p-2 gap-2 rounded cursor-pointer bg-(--surface)
                                     ${selectedTag === t.key ? "border border-(--primary)" : ""}`}
-                                onClick={() => setSelectedTag(t.key)}
-                            >
-                                <span className="material-symbols-outlined">{t.icon}</span>
-                                <label>{TagLabel(t.key) || t.key}</label>
-                                <span className="bg-(--surface2) rounded p-2 text-sm">
-                                    {t.key ? `${t.key == "raga" ? deSlug(t.value) : t.value}` : t.key}
-                                </span>
-                                {selectedTag == t.key &&
-                                    <TagPicker
-                                        open={true}
-                                        tag={selectedTag}
-                                        pValue={t.key === "raga" ? deSlug(t.value) : t.value}
-                                        onSelect={(value) => {
-                                            setTags(prev =>
-                                                prev.map(tag =>
-                                                    tag.key === t.key ? { ...tag, value } : tag
-                                                )
-                                            );
-                                            // TODO - fix second click issue where it wont open after selecting once. maybe use a ref to track if its the first open or not?
-                                        }} />
-                                }
-                            </div>
-                        ))}
-                    </div>
-
-
-                    {user ?
-                        // if user is logged in, show save button and delete button
-                        <div>
-                            <div className="flex items-center mt-2 bg-(--surface2) p-2 rounded gap-2">
-                                <div className="flex items-center gap-2">
-                                    <button className=" btn-primary"
-                                        onClick={handleSave} >
-                                        Save tags
-                                    </button>
-                                    <button
-                                        className="material-symbols-outlined"
-                                        disabled={!vid}
-                                        onClick={() => {
-                                            if (!vid) return;
-                                            setPendingDeleteId(vid);
-                                            setShowDeleteModal(true);
-                                        }}
-                                    >
-                                        delete
-                                    </button>
-
-                                </div>
-
-                                <span>{message ? message : ""}</span>
-                            </div>
-                            {!verifying && <span className="pt-4 italic text-(--text)/70 text-sm">Updates will be linked to {user.email || "Guest"}</span>}
-                        </div>
-                        :
-                        //if user is not logged in, show login link
-                        <Link href="/user" className="p-2 mx-auto text-center rounded text-(--primary) block w-max" >
-                            Login to edit tags
-                        </Link>
+                    onClick={() => setSelectedTag(t.key)}
+                >
+                    <span className="material-symbols-outlined">{t.icon}</span>
+                    <label>{TagLabel(t.key) || t.key}</label>
+                    <span className="bg-(--surface2) rounded p-2 text-sm">
+                        {t.key ? `${t.key == "raga" ? deSlug(t.value) : t.value}` : t.key}
+                    </span>
+                    {selectedTag == t.key &&
+                        <TagPicker
+                            open={true}
+                            tag={selectedTag}
+                            pValue={t.key === "raga" ? deSlug(t.value) : t.value}
+                            onSelect={(value) => {
+                                setTags(prev =>
+                                    prev.map(tag =>
+                                        tag.key === t.key ? { ...tag, value } : tag
+                                    )
+                                );
+                                // TODO - fix second click issue where it wont open after selecting once. maybe use a ref to track if its the first open or not?
+                            }} />
                     }
                 </div>
+            ))}
 
-                <Modal
-                    title="Confirm Delete"
-                    isOpen={showDeleteModal}
-                    onClose={() => setShowDeleteModal(false)}
-                    w="400px"
-                    h="auto"
-                >
-                    <div className="p-4 space-y-4">
-                        <p className="text-lg">
-                            Are you sure you want to delete this video?
-                        </p>
 
-                        <p className="font-mono bg-gray-200 p-2 rounded">
-                            {pendingDeleteId && video.title ? `${video.title} [vid:${pendingDeleteId}]` : ""}
-                        </p>
-
-                        <div className="flex justify-end space-x-3 mt-4">
-                            <button
-                                className="px-4 py-2 rounded bg-gray-300"
-                                onClick={() => setShowDeleteModal(false)}
-                            >
-                                Cancel
+            {user ?
+                // if user is logged in, show save button and delete button
+                <div>
+                    <div className="flex items-center mt-2 bg-(--surface2) p-2 rounded gap-2">
+                        <div className="flex items-center gap-2">
+                            <button className=" btn-primary"
+                                onClick={handleSave} >
+                                Save tags
                             </button>
-
                             <button
-                                className="px-4 py-2 rounded bg-red-600 text-white"
-                                onClick={async () => {
-                                    if (!pendingDeleteId) return;
-
-                                    // Call delete API
-                                    const res = await fetch("/api/admin/delete-video", {
-                                        method: "POST",
-                                        headers: { "Content-Type": "application/json" },
-                                        body: JSON.stringify({
-                                            payload: {
-                                                docId: pendingDeleteId,
-                                                // Optionally, you can include user info for audit logging
-                                                user: user ? { email: user.email, uid: user.uid } : null
-                                            }
-                                        }),
-                                    });
-
-                                    const json = await res.json();
-
-                                    if (json.error) {
-                                        alert(`Error: ${json.error}`);
-                                    } else {
-                                        alert(json.message);
-
-                                        // Clear tag locally
-                                        setTags(prev =>
-                                            prev.map(tag =>
-                                                tag.key === pendingDeleteId
-                                                    ? { ...tag, value: "" }
-                                                    : tag
-                                            )
-                                        );
-
-                                        setSelectedTag("");
-                                    }
-
-                                    setShowDeleteModal(false);
-                                    setPendingDeleteId(null);
+                                className="material-symbols-outlined"
+                                disabled={!vid}
+                                onClick={() => {
+                                    if (!vid) return;
+                                    setPendingDeleteId(vid);
+                                    setShowDeleteModal(true);
                                 }}
                             >
-                                Delete
+                                delete
                             </button>
+
                         </div>
+
+                        <span>{message ? message : ""}</span>
                     </div>
-                </Modal>
-            </div>
+                    {!verifying && <span className="pt-4 italic text-(--text)/70 text-sm">Updates will be linked to {user.email || "Guest"}</span>}
+                </div>
+                :
+                //if user is not logged in, show login link
+                <Link href="/user" className="p-2 mx-auto text-center rounded text-(--primary) block w-max" >
+                    Login to edit tags
+                </Link>
+            }
 
-        </div >
+            <Modal
+                title="Confirm Delete"
+                isOpen={showDeleteModal}
+                onClose={() => setShowDeleteModal(false)}
+                w="400px"
+                h="auto"
+            >
+                <div className="p-4 space-y-4">
+                    <p className="text-lg">
+                        Are you sure you want to delete this video?
+                    </p>
+
+                    <p className="font-mono bg-gray-200 p-2 rounded">
+                        {pendingDeleteId && video.title ? `${video.title} [vid:${pendingDeleteId}]` : ""}
+                    </p>
+
+                    <div className="flex justify-end space-x-3 mt-4">
+                        <button
+                            className="px-4 py-2 rounded bg-gray-300"
+                            onClick={() => setShowDeleteModal(false)}
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            className="px-4 py-2 rounded bg-red-600 text-white"
+                            onClick={async () => {
+                                if (!pendingDeleteId) return;
+
+                                // Call delete API
+                                const res = await fetch("/api/admin/delete-video", {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        payload: {
+                                            docId: pendingDeleteId,
+                                            // Optionally, you can include user info for audit logging
+                                            user: user ? { email: user.email, uid: user.uid } : null
+                                        }
+                                    }),
+                                });
+
+                                const json = await res.json();
+
+                                if (json.error) {
+                                    alert(`Error: ${json.error}`);
+                                } else {
+                                    alert(json.message);
+
+                                    // Clear tag locally
+                                    setTags(prev =>
+                                        prev.map(tag =>
+                                            tag.key === pendingDeleteId
+                                                ? { ...tag, value: "" }
+                                                : tag
+                                        )
+                                    );
+
+                                    setSelectedTag("");
+                                }
+
+                                setShowDeleteModal(false);
+                                setPendingDeleteId(null);
+                            }}
+                        >
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </Modal>
+        </div>
     )
-
 }

@@ -1,4 +1,3 @@
-"use client";
 import { Tags } from "@/lib/const/Tags";
 import { deSlug } from "@/lib/string/deSlugify";
 import Link from "next/link";
@@ -12,7 +11,6 @@ interface TagsTrayProps {
 export default function TagsTray({ video, skipTags, className = "" }: TagsTrayProps) {
     return (
         <div>
-
             <div className={`flex-list ${className}`}>
                 {video && Tags.map(tag =>
                     video[tag.key] && !skipTags?.includes(tag.key) &&

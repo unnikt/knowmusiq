@@ -1,30 +1,37 @@
-"use client";
 
-export const dynamic = "force-dynamic";
-
-import { useState } from "react";
 import ClientWrap from "@/components/ClientWrap";
-import VideoURL from "@/components/VideoURL";
-import { useSearchParams } from "next/navigation";
 import TagForm from "@/components/TagForm";
+import YouTubePlayer from "@/components/YTPlayer";
+import { getVideoData } from "@/lib/database/getVideoData";
 
-export default function TagVideoPage() {
+interface PageProps {
+    searchParams: Promise<{
+        v?: string;
+    }>;
+}
+export default async function TagVideoPage({ searchParams }: PageProps) {
 
-    const v = useSearchParams().get("v");
 
-    const [videoId, setVideoId] = useState<string | null>(v);
-    const [loading, setLoading] = useState(false);
+    const params = await searchParams;
+    const videoId = params.v;
+    const video = videoId ? await getVideoData(videoId) : null;
 
     return (
-        <ClientWrap >
-            <div className={`bg-(--surface) ${videoId ? "hidden" : ""} p-4 rounded-md`}>
-                <VideoURL onChange={(id) => setVideoId(id)} />
+        <ClientWrap>
+            <div className="wrapper">
+                <div className="w-full max-w-200 aspect-video">
+
+                    <YouTubePlayer key={videoId} videoId={videoId} />
+                    {video && (
+                        <div className="p-2">
+                            <h2 className="text-md font-semibold ">{video.title}</h2>
+                            {video.description && <p className="mb-6">{video.description}</p>}
+                        </div>
+                    )}
+                </div>
+
+                <TagForm vid={videoId} />
             </div>
-
-            <TagForm vid={videoId} onLoad={setLoading} />
-
-            {loading && <p className="text-(--primary)">Loading video…</p>}
-
         </ClientWrap>
     );
 }
