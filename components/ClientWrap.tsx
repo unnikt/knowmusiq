@@ -66,7 +66,6 @@ export default function ClientWrap({
 
             {/* Main Content */}
             {children}
-
         </div>
     }</>;
 }

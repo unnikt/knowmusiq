@@ -61,6 +61,7 @@ export default function HeroVideoCarousel({ videos, onSelect }: Props) {
                                 src={`https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg`}
                                 alt={v.title}
                                 className="w-full h-full object-cover"
+                                loading={index === 0 ? "eager" : "lazy"}
                             />
 
                             {/* Dark overlay */}

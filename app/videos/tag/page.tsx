@@ -18,18 +18,14 @@ export default async function TagVideoPage({ searchParams }: PageProps) {
 
     return (
         <ClientWrap>
-            <div className="wrapper">
-                <div className="w-full max-w-200 aspect-video">
-
-                    <YouTubePlayer key={videoId} videoId={videoId} />
-                    {video && (
-                        <div className="p-2">
-                            <h2 className="text-md font-semibold ">{video.title}</h2>
-                            {video.description && <p className="mb-6">{video.description}</p>}
-                        </div>
-                    )}
-                </div>
-
+            <div className="mx-auto max-w-200 w-full">
+                <YouTubePlayer key={videoId} videoId={videoId} />
+                {video && (
+                    <div className="p-2">
+                        <h2 className="text-md font-semibold ">{video.title}</h2>
+                        {video.description && <p className="mb-6">{video.description}</p>}
+                    </div>
+                )}
                 <TagForm vid={videoId} />
             </div>
         </ClientWrap>
