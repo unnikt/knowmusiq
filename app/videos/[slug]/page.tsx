@@ -47,6 +47,7 @@ import { getVideoData } from '@/lib/database/getVideoData';
 
 import ClientWrap from "@/components/ClientWrap";
 import VideoTile from '@/components/VideoTile';
+import TagForm from '@/components/TagForm';
 
 // export default async function VideoPage({ params }: { params: Promise<{ slug: string }> }) {
 export default async function VideoPage({ params }: { params: { slug: string } }) {
@@ -72,7 +73,7 @@ export default async function VideoPage({ params }: { params: { slug: string } }
 
     return (
         <ClientWrap >
-            <div>
+            <div className="wrapper">
                 <VideoTile video={video} url={`/videos/${slug}`} target="_self" link="raga" width="m-auto max-w-2xl" enableEdit={true} />
                 {/* {isAdmin && (
                     <Link
@@ -82,6 +83,7 @@ export default async function VideoPage({ params }: { params: { slug: string } }
                         <span className="material-symbols-outlined text-white!">settings</span>
                     </Link>
                 )} */}
+
             </div>
         </ClientWrap>
     );

@@ -4,7 +4,7 @@ import ItemList from "@/components/ItemList";
 import DropDownMenu from "@/components/MenuDrop";
 import { deSlug } from "@/lib/string/deSlugify";
 import { malayalam } from "@/app/ui/fonts";
-import { getRagas } from "@/lib/server/getRagas";
+import { getRagas } from "@/lib/database/getRagas";
 import ChakraList from "@/components/ChakraList";
 
 export default async function ChakraPage({ params }: { params: { slug: string } }) {

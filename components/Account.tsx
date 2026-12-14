@@ -35,22 +35,34 @@ export default function AccountPage() {
 
     return (
         <ClientWrap>
-            <div className="card bg-(--surface) mt-4 rounded-lg p-8!">
+            <div className="card bg-(--surface) rounded-lg ">
                 {loading && <p className="p-2">{loading}</p>}
                 {user && (
                     <div>
                         <h2 className="subtitle border-b-my-secondary border-b py-2">{toCamelCase(user.displayName)}</h2>
-                        <ItemList title="Rights" items={itmRights} showIndex={true} />
-                        <ItemList title="My activity" items={links} />
+
+                        {itmRights.map(r => <span
+                            className="bg-(--surface) p-1 m-1 rounded  text-sm  inline-block"
+                            key={r.label}>{r.label}</span>)}
+
+                        {links.map(l => <Link
+                            key={l.label}
+                            href={l.href}
+                            className="block p-2 hover:bg-(--surface2) rounded text-(--primary)"
+                        >
+                            {l.label}
+                        </Link>)}
+                        <div className="flex py-4 border-t  border-t-my-secondary">
+                            <Link
+                                href={"/auth/signout"}
+                                className=" btn">
+                                Sign out
+                            </Link>
+                        </div>
+
                     </div>
+
                 )}
-                <div className="flex py-4 border-t  border-t-my-secondary">
-                    <Link
-                        href={"/auth/signout"}
-                        className=" btn">
-                        Sign out
-                    </Link>
-                </div>
             </div>
         </ClientWrap>
     )

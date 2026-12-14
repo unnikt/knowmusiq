@@ -54,9 +54,8 @@ export default function ClientWrap({
                     </button>
                 }
                 <TagPicker
-                    label="Find a raga"
                     pValue=""
-                    tag="raga"
+                    tag="All"
                     hideicon={false}
                     icon="interests"
                     open={false}

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Modal from "./Modal";
 import AddMovie from "./AddMovie";
-import Paginate from "./Paginate";
+import { TagLabel, Tags } from "@/lib/const/Tags";
 
 interface Props {
     open?: boolean;
@@ -15,15 +15,14 @@ interface Props {
     className?: string;
     onSelect?: (str: string) => void;
 }
-export default function TagPicker({ open: initialOpen, hideicon = true, hidelabel = true, label, icon, tag, pValue, className, onSelect }: Props) {
+export default function TagPicker({ open: initialOpen, hideicon = true, hidelabel = true, label, icon, tag = "All", pValue, className, onSelect }: Props) {
     const [open, setOpen] = useState(initialOpen);
     const [shwAddMovie, setShwAddMovie] = useState(false);
     const [suggestions, setSuggestions] = useState<any[]>([]);
     const [message, setMessage] = useState("");
     const [tags, setTags] = useState<any[]>([]);
     const [currentPage, setCurrentPage] = useState("");
-
-    // console.log(suggestions.length, "suggestions");
+    const Tabs = tag == "All" ? ["Composers", "Singers", "Lyricists", "Raga", "Movie", "Language"] : [TagLabel(tag)];
 
     async function handleInput(value: string) {
         if (value.trim().length < 3) {
@@ -69,13 +68,22 @@ export default function TagPicker({ open: initialOpen, hideicon = true, hidelabe
                 {!hidelabel && <span>{label}</span>}
                 {!hideicon && <span className="material-symbols-outlined">{icon || "search"}</span>}
             </button>
-            <Modal title={label} onClose={() => { setOpen(false); setSuggestions([]); }} isOpen={open} w="400px" h="400px">
+            <Modal title={"Search "} onClose={() => { setOpen(false); setSuggestions([]); }} isOpen={open} >
                 <div className="card">
-                    <Paginate
-                        currentPage={currentPage}
-                        pages={["Composers", "Singers", "Lyricists", "Raga", "Movie", "Language"]}
-                        onPageChange={(p) => { setCurrentPage(p.slice(0, 4).toLowerCase()); console.log(currentPage); }}
-                    />
+                    <div className="flex gap-2  flex-wrap items-center mb-2">
+                        {Tabs.map((t, i) => (
+                            <button
+                                key={i}
+                                className={`px-3 py-1 rounded ${currentPage === t ? "bg-(--primary) text-white" : "bg-(--surface) text-(--primary)"} `}
+                                onClick={() => {
+                                    setCurrentPage(t);
+                                }}
+                            >
+                                {t}
+                            </button>
+                        ))}
+                    </div>
+
                     <input type="text" placeholder="Search..."
                         onKeyUp={(e) => handleInput(e.currentTarget.value)}
                         defaultValue={pValue}

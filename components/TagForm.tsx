@@ -2,7 +2,6 @@
 import { useUser } from "@/context/UserContext";
 
 import { useEffect, useState } from "react";
-import YouTubePlayer from "./YTPlayer";
 import { collection, getDocs, limit, query, where } from "firebase/firestore";
 import { dbKnowMusic } from "@/lib/client/firebaseKM.client";
 import { SaveVideo } from "@/lib/video/SaveVideo";
@@ -10,17 +9,19 @@ import Link from "next/link";
 import TagPicker from "./TagPicker";
 import { TagLabel } from "@/lib/const/Tags";
 import { deSlug } from "@/lib/string/deSlugify";
+import { Video } from "@/types/video";
 import Modal from "./Modal";
 
 interface TagFormProps {
     vid: string;
+    vData?: Video | null;
     onLoad?: (flag: boolean) => void;
 }
-export default function TagForm({ vid, onLoad }: TagFormProps) {
+export default function TagForm({ vid, vData, onLoad }: TagFormProps) {
     // Get user from context
     const { user, verifying } = useUser();
 
-    const [video, setVideo] = useState<any>(null);
+    const [video, setVideo] = useState<Video | null>(null);
     const [selectedTag, setSelectedTag] = useState<string | null>(null);
     const [message, setMessage] = useState("");
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -42,26 +43,13 @@ export default function TagForm({ vid, onLoad }: TagFormProps) {
         if (onLoad) onLoad(true);
 
         const loadVideo = async () => {
-            try {
-                const q = query(
-                    collection(dbKnowMusic, "videos"),
-                    where("videoId", "==", vid),
-                    limit(1)
-                );
+            setVideo(vData || null);
+            setTags(prev => {
+                const v = vData ? { ...vData } : null;
+                if (!v) return prev;
+                return prev.map(t => ({ key: t.key, value: v[t.key.slice(0, 4).toLowerCase()] || "", icon: t.icon }));
+            });
 
-                const snaps = await getDocs(q);
-                setVideo(!snaps.empty ? snaps.docs[0].data() : null);
-                setTags(prev => {
-                    const v = !snaps.empty ? snaps.docs[0].data() : null;
-                    if (!v) return prev;
-                    return prev.map(t => ({ key: t.key, value: v[t.key.slice(0, 4).toLowerCase()] || "", icon: t.icon }));
-                });
-
-            } catch (err) {
-                console.error("Error loading video:", err);
-            } finally {
-                if (onLoad) onLoad(false);
-            }
         };
 
         loadVideo();

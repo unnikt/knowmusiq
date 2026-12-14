@@ -18,18 +18,7 @@ export type Raga = {
     }
 }
 
-export type Video = {
-    videoId: string;
-    title: string;
-    raga: string;
-    comp: string;
-    sing: string;
-    lyri: string;
-    movi: string;
-    krit: string;
-    user: string;
-    updatedAt: number;
-}
+
 export type Krithi = {
     name: string;
     comp: string;

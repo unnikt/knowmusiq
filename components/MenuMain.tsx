@@ -20,22 +20,23 @@ export default function MainMenu({ onClose }: Props) {
 
     function handleClick() {
         setOpen(false);
-        const saved = localStorage.getItem("theme");
-        if (saved) {
-            document.documentElement.classList.toggle("dark", saved === "dark");
-        }
+        // const saved = localStorage.getItem("theme");
+        // if (saved) {
+        //     document.documentElement.classList.toggle("dark", saved === "dark");
+        // }
         onClose?.();
     }
 
     return (
         open && (
             <div className="bg-(--surface) fixed top-0 left-0 shadow  min-w-40 z-50 w-[60vw] sm:w-[20vw] h-screen overflow-y-auto">
-                <div className="flex py-2">
+                <div className="flex justify-between py-2 pr-2">
                     <div className="px-2">
                         <Bars3Icon
                             className="text-(--primary) w-7 h-7"
                             onClick={handleClick} />
                     </div>
+                    <ThemeToggle />
                 </div>
                 <div className="px-4">
                     <div className="flex flex-col gap-3 border-t border-t-(--text)/40 mt-2 mb-3 px-2">
@@ -51,10 +52,6 @@ export default function MainMenu({ onClose }: Props) {
                             </Link>
                         ))}
                     </div>
-                    <div className="pl-6">
-                        <ThemeToggle onClick={handleClick} />
-                    </div>
-
                     {isAdmin &&
                         <div className="flex flex-col gap-3 border-t border-t-(--text)/40 mt-2 mb-3 px-2">
                             <p className="text-(--text)/70 mt-2">Admin</p>
