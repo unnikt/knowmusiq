@@ -1,4 +1,3 @@
-import { requireRole } from "./requireRole";
 import { verifyUser } from "./verifyUser";
 
 export async function hasRights(req: Request, rights: string[] = ["admin", "tagEditor"]) {

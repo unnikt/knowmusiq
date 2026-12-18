@@ -76,8 +76,9 @@ export default async function VideoPage({ params }: { params: { slug: string } }
         <ClientWrap >
             <div className="flex flex-col gap-4 sm:max-w-3xl sm:mx-80">
                 <YouTubePlayer videoId={video.videoId} />
-                {user ? <TagForm vid={video.videoId} vData={video} />
-                    : <div className='card p-0!'>
+                {user ?
+                    <TagForm vid={video.videoId} vData={video} /> :
+                    <div className="card">
                         <TagsTray video={video} />
                         <SignInButton title="Sign In to edit Tags" />
                     </div>}

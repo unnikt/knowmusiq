@@ -14,7 +14,7 @@ export default function ChakraList({ title }: ChakraListProps) {
         <div className="card py-0!">
             <select
                 defaultValue={title}
-                className="py-2 font-bold outline-0 "
+                className="py-2  outline-0 "
                 onChange={(e) => handleClick(e.target.value)}
             >
                 {Chakras.map((chakra, index) => (

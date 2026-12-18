@@ -5,7 +5,6 @@ import ClientWrap from "./ClientWrap"
 import { toCamelCase } from "@/lib/string/camelcase";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import ItemList from "./ItemList";
 import { useEffect } from "react";
 
 export default function AccountPage() {

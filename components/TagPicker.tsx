@@ -23,7 +23,7 @@ export default function TagPicker({ open: initialOpen, hideicon = true, hidelabe
 
     const [tags, setTags] = useState<any[]>([]);
     const [selectedTag, setSelectedTag] = useState(tag == "All" ? "raga" : tag);
-    const Tabs = tag == "All" ? ["Composers", "Singers", "Lyricists", "Raga", "Movie", "Language"] : [TagLabel(tag)];
+    const Tabs = tag == "All" ? ["Raga","Composers", "Singers", "Lyricists",  "Movie", "Language"] : [TagLabel(tag)];
 
     const [shwAddMovie, setShwAddMovie] = useState(false);
     const [shwAddPerson, setShwAddPerson] = useState(false);

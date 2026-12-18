@@ -41,7 +41,7 @@ export default async function Home() {
   return (
     <ClientWrap noReturn={true}>
       <HomePage videos={videos}></HomePage>
-      <h2 className="subtitle ">Topics</h2>
+      <h2 className="title">Topics</h2>
       <div className="grid gap-1 grid-cols-1 sm:grid-cols-3">
         {items.map((item) => (
           <Link

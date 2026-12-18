@@ -181,7 +181,8 @@ h1,
 }
 
 .title {
-  @apply text-xl truncate pl-2;
+  @apply text-2xl truncate;
+  letter-spacing: 2px;
 }
 
 .subtitle {

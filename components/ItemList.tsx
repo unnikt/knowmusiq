@@ -64,7 +64,7 @@ export default function ItemList({ title, items, pageSize, className, showIndex 
                                 className="flex gap-2 text-(--primary) hover:text-my-hilite w-full "
                             >
                                 <span>{showIndex && `${effectivePageSize * (currentPage - 1) + idx + 1}. `}</span>
-                                <span className="truncate ">{item.label}</span>
+                                <span className="truncate">{item.label}</span>
                             </a>
                         ) : (
                             <div className="flex gap-2  w-full">

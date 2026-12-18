@@ -28,6 +28,7 @@ export async function GET(req: Request) {
         let decoded;
         try {
             decoded = (await getKnowmusiqAdminAuth()).verifySessionCookie(sessionCookie, true);
+
         } catch (err) {
             return NextResponse.json(
                 { error: "Invalid session" },
@@ -35,7 +36,8 @@ export async function GET(req: Request) {
             );
         }
 
-        const loggedInEmail = decoded.email;
+        const user = await decoded;
+        const loggedInEmail = user.email;
 
         // 🔐 2. If field === "user", enforce security
         if (field === "user" && value !== loggedInEmail) {
