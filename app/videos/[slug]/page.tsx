@@ -48,15 +48,17 @@ import { getVideoData } from '@/lib/database/getVideoData';
 import ClientWrap from "@/components/ClientWrap";
 import VideoTile from '@/components/VideoTile';
 import TagForm from '@/components/TagForm';
+import YouTubePlayer from '@/components/YTPlayer';
+import TagsTray from '@/components/TagsTray';
+import { getCurrentUser } from '@/lib/server/getCurrentUser';
+import Link from 'next/link';
+import SignOutButton from '@/app/auth/signout/page';
+import SignInButton from '@/components/SignInButton';
 
 // export default async function VideoPage({ params }: { params: Promise<{ slug: string }> }) {
 export default async function VideoPage({ params }: { params: { slug: string } }) {
     const { slug } = await params;
-    console.log("VideoPage slug:", slug);
-    // const { user, loading, rights } = useUser();
     const data = await getVideoData(slug);
-
-    // const isAdmin = user?.email;
 
     if (!data)
         return (
@@ -68,22 +70,17 @@ export default async function VideoPage({ params }: { params: { slug: string } }
         )
 
     const video = { id: data.videoId, ...data };
-
-
+    const user = await getCurrentUser(); // Assuming you have a function to get the current user
 
     return (
         <ClientWrap >
-            <div className="wrapper">
-                <VideoTile video={video} url={`/videos/${slug}`} target="_self" link="raga" width="m-auto max-w-2xl" enableEdit={true} />
-                {/* {isAdmin && (
-                    <Link
-                        href={`./videos/tag?v=${video.id}`}
-                        className="absolute top-2 right-2 bg-transparent bg-opacity-50 rounded-full p-1 hover:bg-opacity-75"
-                    >
-                        <span className="material-symbols-outlined text-white!">settings</span>
-                    </Link>
-                )} */}
-
+            <div className="flex flex-col gap-4 sm:max-w-3xl sm:mx-80">
+                <YouTubePlayer videoId={video.videoId} />
+                {user ? <TagForm vid={video.videoId} vData={video} />
+                    : <div className='card p-0!'>
+                        <TagsTray video={video} />
+                        <SignInButton title="Sign In to edit Tags" />
+                    </div>}
             </div>
         </ClientWrap>
     );

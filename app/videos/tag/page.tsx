@@ -3,7 +3,6 @@ import ClientWrap from "@/components/ClientWrap";
 import TagForm from "@/components/TagForm";
 import YouTubePlayer from "@/components/YTPlayer";
 import { getVideoData } from "@/lib/database/getVideoData";
-import { Video } from "@/types/video";
 
 interface PageProps {
     searchParams: Promise<{
@@ -11,7 +10,6 @@ interface PageProps {
     }>;
 }
 export default async function TagVideoPage({ searchParams }: PageProps) {
-
 
     const params = await searchParams;
     const videoId = params.v;

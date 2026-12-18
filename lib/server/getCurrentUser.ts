@@ -1,30 +1,35 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { getAuth } from "firebase-admin/auth";
+import { getKnowmusiqAdminAuth } from "@/lib/server/knowmusiqAdmin";
 
 export async function getCurrentUser() {
     const cookieStore = await cookies();
-    const session = cookieStore.get("session")?.value;
+    const session = cookieStore.get("__session")?.value;
 
-    if (!session) return null;
+    if (!session) {
+        console.log("SESSION COOKIE NOT FOUND");
+        return null;
+    }
 
     try {
-        const decoded = await getAuth().verifySessionCookie(
-            session,
-            true
-        );
 
-        console.log("Decoded session cookie:", decoded);
+        const adminAuth = await getKnowmusiqAdminAuth();
+
+        // First verify without revocation checking
+        const decoded = await adminAuth.verifySessionCookie(
+            session,
+            false
+        );
 
         return {
             uid: decoded.uid,
             email: decoded.email ?? null,
             name: decoded.name ?? null,
             picture: decoded.picture ?? null,
-            claims: decoded.customClaims || {}
-
+            claims: decoded,
         };
-    } catch {
+    } catch (error) {
+        console.error("SESSION VERIFICATION ERROR:", error);
         return null;
     }
 }

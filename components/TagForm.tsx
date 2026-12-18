@@ -2,8 +2,6 @@
 import { useUser } from "@/context/UserContext";
 
 import { useEffect, useState } from "react";
-import { collection, getDocs, limit, query, where } from "firebase/firestore";
-import { dbKnowMusic } from "@/lib/client/firebaseKM.client";
 import { SaveVideo } from "@/lib/video/SaveVideo";
 import Link from "next/link";
 import TagPicker from "./TagPicker";
@@ -69,7 +67,7 @@ export default function TagForm({ vid, vData, onLoad }: TagFormProps) {
     }
 
     return (
-        <div className="card bg-(--surface) rounded-md  ">
+        <div className="card">
             {tags.map(t => (
                 <div
                     key={t.key}
@@ -82,6 +80,7 @@ export default function TagForm({ vid, vData, onLoad }: TagFormProps) {
                     <span className="bg-(--surface2) rounded p-2 text-sm">
                         {t.key ? `${t.key == "raga" ? deSlug(t.value) : t.value}` : t.key}
                     </span>
+
                     {selectedTag == t.key &&
                         <TagPicker
                             open={true}

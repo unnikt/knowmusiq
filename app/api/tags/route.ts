@@ -25,7 +25,7 @@ export async function GET(req: Request) {
         // TODO: Can be refactored, simplified...
         const src = Tags.find(t => t.key === tag)?.src; // Default to "persons" if tag not found
 
-        console.log("API Request - Tag:", tag, "Value:", value, "Source:", src);
+        console.log("API Request - Tag:", tag, "Value:", value, "Source:", src, "Mode:", mode);
 
         if (!tag || !value || !src) {
             return NextResponse.json({ error: "Invalid tag, value, or source", status: -1 });
@@ -36,6 +36,10 @@ export async function GET(req: Request) {
 
         const srch = mode == "idx" ? value.slice(0, 3).toUpperCase() : value;
         // If mode is idx return multiple docs with same idx... else if mode is name get 1 doc 
+        if (src === "persons" && mode === "idx") {
+            queryRef = queryRef.where("type", "==", tag);
+        }
+
         queryRef = queryRef.where(mode, "==", srch); // Default filter to get all entries of the type
 
         const snaps = await queryRef.get();

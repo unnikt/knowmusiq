@@ -31,6 +31,7 @@ export default function SignInPage() {
         setLoading(true);
 
         try {
+            console.log("Signing in with email:", email);
             // 1️⃣ Sign in with Firebase client SDK
             const cred = await signInWithEmailAndPassword(auth, email, password);
 
@@ -38,11 +39,12 @@ export default function SignInPage() {
             const idToken = await cred.user.getIdToken();
 
             // 3️⃣ Send ID token to server to create session cookie
-            await fetch("/api/auth/session", {
+            const response = await fetch("/api/auth/session", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ idToken }),
             });
+            console.log("Session creation response:", await response.json());
             // 4️⃣ Redirect
             window.location.href = ret ? ret : "/user";
         } catch (err: any) {

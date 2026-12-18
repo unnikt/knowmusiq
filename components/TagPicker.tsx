@@ -3,6 +3,7 @@ import { useState } from "react";
 import Modal from "./Modal";
 import AddMovie from "./AddMovie";
 import { TagLabel, Tags } from "@/lib/const/Tags";
+import AddPerson from "./AddPerson";
 
 interface Props {
     open?: boolean;
@@ -17,12 +18,15 @@ interface Props {
 }
 export default function TagPicker({ open: initialOpen, hideicon = true, hidelabel = true, label, icon, tag = "All", pValue, className, onSelect }: Props) {
     const [open, setOpen] = useState(initialOpen);
-    const [shwAddMovie, setShwAddMovie] = useState(false);
     const [suggestions, setSuggestions] = useState<any[]>([]);
     const [message, setMessage] = useState("");
+
     const [tags, setTags] = useState<any[]>([]);
-    const [currentPage, setCurrentPage] = useState("");
+    const [selectedTag, setSelectedTag] = useState(tag == "All" ? "raga" : tag);
     const Tabs = tag == "All" ? ["Composers", "Singers", "Lyricists", "Raga", "Movie", "Language"] : [TagLabel(tag)];
+
+    const [shwAddMovie, setShwAddMovie] = useState(false);
+    const [shwAddPerson, setShwAddPerson] = useState(false);
 
     async function handleInput(value: string) {
         if (value.trim().length < 3) {
@@ -31,7 +35,7 @@ export default function TagPicker({ open: initialOpen, hideicon = true, hidelabe
         }
 
         // Check if we already have tags for this field
-        const values = tags.filter(t => t.name.toLowerCase().includes(value.toLowerCase()));
+        const values = tags.filter(t => t.key === selectedTag && t.name.toLowerCase().includes(value.toLowerCase()));
         if (values.length > 0) {
             setSuggestions(values);
             return;
@@ -40,9 +44,10 @@ export default function TagPicker({ open: initialOpen, hideicon = true, hidelabe
         // If not, fetch from API
         try {
             setMessage("Loading ...");
-            const res = await fetch(`/api/tags?key=${tag}&value=${value}`);
+            console.log("Fetching tags for", selectedTag, "with value", value);
+            const res = await fetch(`/api/tags?key=${selectedTag}&value=${value}`);
             const data = await res.json();
-            const values = data.values.map((v: any) => { return { name: v.name, slug: v.slug, key: tag } })
+            const values = data.values.map((v: any) => { return { name: v.name, slug: v.slug, key: selectedTag } })
 
             // save fetched tags to cache
             setTags(prev => [...prev, ...values]);
@@ -74,9 +79,9 @@ export default function TagPicker({ open: initialOpen, hideicon = true, hidelabe
                         {Tabs.map((t, i) => (
                             <button
                                 key={i}
-                                className={`px-3 py-1 rounded ${currentPage === t ? "bg-(--primary) text-white" : "bg-(--surface) text-(--primary)"} `}
+                                className={`px-3 py-1 rounded ${selectedTag === t.toLowerCase().slice(0, 4) ? "bg-(--primary) text-white" : "bg-(--surface) text-(--primary)"} `}
                                 onClick={() => {
-                                    setCurrentPage(t);
+                                    setSelectedTag(t.toLowerCase().slice(0, 4));
                                 }}
                             >
                                 {t}
@@ -117,13 +122,22 @@ export default function TagPicker({ open: initialOpen, hideicon = true, hidelabe
                                     </span>
                                 </div>
                             }
+                            {(tag == "comp" || tag == "sing" || tag == "lyri") &&
+                                <div className="flex items-center gap-2">
+                                    <span className="text-gray-500">Add a new {TagLabel(tag)}</span>
+                                    <span className="material-symbols-outlined cursor-pointer" onClick={() => setShwAddPerson(true)}>
+                                        add
+                                    </span>
+                                </div>
+                            }
+
                         </div>
                     )}
                 </div>
+                <AddPerson open={shwAddPerson} onCancel={() => setShwAddPerson(false)} />
             </Modal>
 
             <AddMovie open={shwAddMovie} onCancel={() => setShwAddMovie(false)} />
-            {/* <AddPerson open={shwAddPerson} onCancel={() => setShwAddPerson(false)} /> */}
         </div>
     )
 

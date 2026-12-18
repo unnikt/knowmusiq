@@ -18,6 +18,8 @@ interface AddPersonProps {
 
 export default function AddPerson({ open = false, onSave, onCancel }: AddPersonProps) {
     const { user, verifying } = useUser();
+
+
     const [message, setMessage] = useState("");
     const [saving, setSaving] = useState(false);
 
@@ -105,16 +107,17 @@ export default function AddPerson({ open = false, onSave, onCancel }: AddPersonP
         setTagValue("");
     }
 
-    // if (verifying) {
-    //     return (
-    //         <p className="mt-8 text-center">Verifying user...    </p>
-    //     );
-    // }
+    if (verifying) {
+        return (
+            <p className="mt-8 text-center">Verifying user... 1234   </p>
+        );
+    }
 
     if (!user) {
-        return (
-            <RequestSignIn message="Please sign in to add a new person..." />
-        )
+        console.log("User not logged in, showing sign-in request");
+        // return (
+        //     <RequestSignIn message="Please sign in to add a new person..." />
+        // )
     }
 
 

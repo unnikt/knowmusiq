@@ -20,11 +20,15 @@ export default function GoogleSignInButton({ ret }: Props) {
             const idToken = await cred.user.getIdToken();
 
             // 3️⃣ Send ID token to server to create session cookie
-            await fetch("/api/auth/session", {
+            const response = await fetch("/api/auth/session", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ idToken }),
             });
+            if (!response.ok) {
+                throw new Error(`Failed to create session: ${response.statusText}`);
+            }
+            console.log("Session creation response:", await response.json());
             // 4️⃣ Redirect
             window.location.href = ret ? ret : "/user";
         } catch (err) {
