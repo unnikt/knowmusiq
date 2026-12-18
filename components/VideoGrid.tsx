@@ -1,7 +1,7 @@
 import VideoTile from "./VideoTile";
-import { Video } from "@/lib/Definitions";
 import { TagLinks } from "@/lib/const/Tags";
 import { getKnowmusiqAdminDB } from "@/lib/server/knowmusiqAdmin";
+import { Video } from "@/types/video";
 
 interface Props {
     videoId?: string,
