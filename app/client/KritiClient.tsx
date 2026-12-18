@@ -2,10 +2,11 @@
 import AddVideo from "@/components/AddVideo";
 import ClientWrap from "@/components/ClientWrap";
 import VideoGrid from "@/components/VideoGrid";
-import { Krithi, Video } from "@/lib/Definitions";
+import { Krithi, } from "@/lib/Definitions";
 import { toCamelCase } from "@/lib/string/camelcase";
 import { deSlug } from "@/lib/string/deSlugify";
 import { slugify } from "@/lib/string/slugify";
+import { Video } from "@/types/video";
 import Link from "next/link";
 import { useState } from "react";
 
